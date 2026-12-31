@@ -58,4 +58,32 @@ while game != "0":
                 print("Tie!")
     elif game == "2":
         print("Welcome to Number Guessing")
-        print("Type exit to stop playing.")
+        print("The Computer chose an number between 1 and 100. You need to guess the number, after each guess he will say Lower or Higher.")
+        gues = []
+        while 1 + 1 == 2:
+            guesses = 0
+
+            print("New Game")
+            pc_i = random.randint(1, 100)
+            gewonnen = 0
+
+            while gewonnen == 0:
+                usr_i = int(input("Enter your guess (to stop enter 0): "))
+                gewonnen = 0
+                if usr_i == 0:
+                    durchschnitt = sum(gues) / len(gues)
+                    print("Average guesses:", durchschnitt)
+                    break
+                elif usr_i == pc_i:
+                    gewonnen = 1
+                    guesses += 1
+                    gues.append(guesses)
+                    print("Correct! you needed", guesses, "guesses!")
+                elif usr_i > pc_i:
+                    guesses += 1
+                    print("Lower")
+                elif usr_i < pc_i:
+                    guesses += 1
+                    print("Higher")
+            if usr_i == 0:
+                break
